@@ -23,3 +23,4 @@
 - **Accessibility & PWA**: Added `role="img"`, `aria-label`, fallback text to `<canvas>`, `aria-live="polite"` to readout badge, SVG favicon, and PWA manifest/offline caching.
 - **Ponytail Audit Refactoring**: Removed dead PWA install UI queries, unified 2D point types, simplified HUD text updates, removed redundant camera sanitize calls, and optimized touch pointer iteration.
 - **Web Interface Guidelines & A11y Audit**: Added `aria-hidden="true"` to decorative SVGs, explicit `:focus-visible` ring outlines, 44px mobile touch target minimums, `@media (prefers-reduced-motion: reduce)`, and non-breaking spaces to shortcut hints.
+- **Mobile Touch & Longpress Highlight Fix**: Added `contextmenu` event prevention, `-webkit-touch-callout: none`, and mouse-only `pointerleave` clearing so longpress and touch dragging maintain cell highlight continuous tracking on iOS and Android.
