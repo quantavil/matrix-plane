@@ -20,12 +20,9 @@ export interface Palette {
   tooltipText: string;
 }
 
-export const COLOR_BG_LIGHT = '#eef2f6';
-export const COLOR_BG_DARK = '#0b111c';
-
 /** Engineering graph paper: blue-grey ink on cool white. */
 export const LIGHT: Palette = {
-  bg: COLOR_BG_LIGHT,
+  bg: '#eef2f6',
   vignette: 'rgba(148, 163, 184, 0.16)',
   gridMinor: 'rgba(71, 85, 105, 0.13)',
   gridMajor: 'rgba(71, 85, 105, 0.26)',
@@ -48,7 +45,7 @@ export const LIGHT: Palette = {
 
 /** Blueprint board: chalk lines on deep slate, semantic teal/rose quadrants. */
 export const DARK: Palette = {
-  bg: COLOR_BG_DARK,
+  bg: '#0b111c',
   vignette: 'rgba(2, 6, 23, 0.55)',
   gridMinor: 'rgba(148, 163, 184, 0.10)',
   gridMajor: 'rgba(148, 163, 184, 0.20)',

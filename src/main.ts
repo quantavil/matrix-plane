@@ -6,7 +6,7 @@ import { draw } from './engine/renderer';
 import type { Mode, PointerPos } from './engine/types';
 import { Hud } from './hud';
 import { currentTheme, toggleTheme } from './theme';
-import { initPWA, promptInstallApp } from './pwa';
+import { initPWA } from './pwa';
 
 initPWA();
 
@@ -87,9 +87,6 @@ document.getElementById('toolbar')?.addEventListener('click', (e) => {
       break;
     case 'theme':
       toggleTheme();
-      break;
-    case 'install':
-      promptInstallApp();
       break;
   }
 });

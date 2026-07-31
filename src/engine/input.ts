@@ -49,8 +49,13 @@ export function attachInput(canvas: HTMLCanvasElement, camera: Camera, cb: Input
     const prev = pointers.get(e.pointerId);
 
     if (pointers.size === 2 && prev) {
-      const otherId = [...pointers.keys()].find((id) => id !== e.pointerId);
-      const other = otherId === undefined ? undefined : pointers.get(otherId);
+      let other: PointerPos | undefined;
+      for (const [id, pt] of pointers) {
+        if (id !== e.pointerId) {
+          other = pt;
+          break;
+        }
+      }
       if (other) {
         const prevMid = { x: (prev.x + other.x) / 2, y: (prev.y + other.y) / 2 };
         const prevDist = Math.hypot(prev.x - other.x, prev.y - other.y);

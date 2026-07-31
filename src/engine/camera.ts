@@ -96,7 +96,6 @@ export class Camera {
 
   /** Animated zoom anchored at a screen point (wheel, keys, double-click). */
   zoomAt(sx: number, sy: number, factor: number): void {
-    this.sanitize();
     if (!Number.isFinite(factor) || factor <= 0) return;
     const { w, h } = this.viewport;
     const t = this.target;
@@ -108,24 +107,20 @@ export class Camera {
     t.scale = next;
     t.x = wx - (sx - w / 2) / next;
     t.y = wy + (sy - h / 2) / next;
-    this.sanitize();
   }
 
   /** Instant screen-space pan (drag). */
   panBy(dx: number, dy: number): void {
-    this.sanitize();
     if (!Number.isFinite(dx) || !Number.isFinite(dy)) return;
     const s = this.view.scale;
     for (const v of [this.view, this.target]) {
       v.x -= dx / s;
       v.y += dy / s;
     }
-    this.sanitize();
   }
 
   /** Instant pinch: pan by midpoint delta, zoom about the midpoint. */
   pinch(mid: PointerPos, prevMid: PointerPos, ratio: number): void {
-    this.sanitize();
     if (!Number.isFinite(ratio) || ratio <= 0) return;
     this.panBy(mid.x - prevMid.x, mid.y - prevMid.y);
     const t = this.target;
@@ -141,17 +136,14 @@ export class Camera {
     t.y = wy + (mid.y - h / 2) / next;
     this.view.x = t.x;
     this.view.y = t.y;
-    this.sanitize();
   }
 
   /** Animated keyboard pan, in screen pixels. */
   nudge(dxPx: number, dyPx: number): void {
-    this.sanitize();
     if (!Number.isFinite(dxPx) || !Number.isFinite(dyPx)) return;
     const s = this.target.scale;
     this.target.x -= dxPx / s;
     this.target.y += dyPx / s;
-    this.sanitize();
   }
 
   reset(): void {

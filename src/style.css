@@ -93,6 +93,10 @@ html.dark body {
   background: rgba(15, 23, 42, 0.08);
   color: rgb(15, 23, 42);
 }
+.fab-btn:focus-visible {
+  outline: 2px solid #d97706;
+  outline-offset: 2px;
+}
 .fab-btn:active {
   background: rgba(15, 23, 42, 0.14);
 }
@@ -102,6 +106,10 @@ html.dark body {
 .dark .fab-btn:hover {
   background: rgba(255, 255, 255, 0.12);
   color: rgb(251, 191, 36);
+}
+.dark .fab-btn:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
 }
 
 /* Operation Mode Icon Badge */
@@ -211,24 +219,24 @@ kbd {
   }
 
   .fab-btn {
-    width: 2.35rem !important;
-    height: 2.35rem !important;
+    width: 2.75rem !important;
+    height: 2.75rem !important;
     border-radius: 0.75rem !important;
   }
 
   .fab-btn svg {
-    width: 1.1rem !important;
-    height: 1.1rem !important;
+    width: 1.25rem !important;
+    height: 1.25rem !important;
   }
 
   .mode-icon-badge {
-    font-size: 1.15rem !important;
+    font-size: 1.25rem !important;
     border-radius: 0.75rem !important;
   }
 
   .toolbar-divider {
     width: 1px !important;
-    height: 1.35rem !important;
+    height: 1.5rem !important;
     margin: 0 0.2rem !important;
   }
 
@@ -239,5 +247,17 @@ kbd {
     right: auto !important;
     transform: translateX(-50%) !important;
     padding: 0.4rem 0.75rem !important;
+  }
+}
+
+/* Reduced Motion User Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
