@@ -1,0 +1,31 @@
+{
+  "name": "Multiplication Matrix · Interactive Operations Plane",
+  "short_name": "MatrixPlane",
+  "description": "An infinite pan-and-zoom matrix plane for multiplication and addition operations.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b111c",
+  "theme_color": "#eef2f6",
+  "orientation": "any",
+  "categories": ["education", "math", "productivity"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

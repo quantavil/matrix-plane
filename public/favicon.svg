@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="16" fill="#0b111c"/>
+  <!-- Quadrant Fills -->
+  <rect x="32" y="8" width="24" height="24" fill="rgba(45, 212, 191, 0.25)" rx="4"/>
+  <rect x="8" y="32" width="24" height="24" fill="rgba(251, 113, 133, 0.25)" rx="4"/>
+  <!-- Grid Lines -->
+  <path d="M20 8v48M44 8v48M8 20h48M8 44h48" stroke="#1e293b" stroke-width="1.5"/>
+  <!-- Main Axes -->
+  <path d="M32 6v52M6 32h52" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <!-- Origin Dot -->
+  <circle cx="32" cy="32" r="4.5" fill="#fbbf24"/>
+</svg>

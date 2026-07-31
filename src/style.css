@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+/* Class-based dark mode for Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+  --color-bg-light: #eef2f6;
+  --color-bg-dark: #0b111c;
+  --z-canvas: 1;
+  --z-hud: 50;
+  --z-toolbar: 100;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--color-bg-light);
+  overscroll-behavior: none;
+  font-family: var(--font-display);
+}
+
+html.dark,
+html.dark body {
+  background-color: var(--color-bg-dark);
+}
+
+#plane {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  z-index: var(--z-canvas);
+}
+
+#plane.dragging {
+  cursor: grabbing;
+}
+
+/* Floating FAB Toolbar */
+#toolbar {
+  position: fixed;
+  right: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: var(--z-toolbar);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.4rem;
+  border-radius: 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 16px 20px -4px rgba(15, 23, 42, 0.15), 0 6px 8px -4px rgba(15, 23, 42, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  pointer-events: auto;
+}
+
+.dark #toolbar {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(15, 23, 42, 0.85);
+  box-shadow: 0 16px 20px -4px rgba(0, 0, 0, 0.5);
+}
+
+/* FAB toolbar buttons */
+.fab-btn {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  border: none;
+  color: rgb(51, 65, 85);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+  padding: 0;
+}
+
+.fab-btn svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.fab-btn:hover {
+  background: rgba(15, 23, 42, 0.08);
+  color: rgb(15, 23, 42);
+}
+.fab-btn:active {
+  background: rgba(15, 23, 42, 0.14);
+}
+.dark .fab-btn {
+  color: rgb(203, 213, 225);
+}
+.dark .fab-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: rgb(251, 191, 36);
+}
+
+/* Operation Mode Icon Badge */
+.mode-fab {
+  background: transparent;
+}
+
+.mode-icon-badge {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.75rem;
+  background-color: #0f172a;
+  color: #fcd34d;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.25);
+  transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+  user-select: none;
+}
+
+.fab-btn:hover .mode-icon-badge {
+  background-color: #1e293b;
+  color: #fbbf24;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.35);
+}
+
+.dark .mode-icon-badge {
+  background-color: #fbbf24;
+  color: #020617;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.dark .fab-btn:hover .mode-icon-badge {
+  background-color: #f59e0b;
+  color: #020617;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+}
+
+.theme-fab {
+  background: rgba(245, 158, 11, 0.12);
+}
+.dark .theme-fab {
+  background: rgba(251, 191, 36, 0.15);
+}
+
+.toolbar-divider {
+  margin: 0 0.25rem;
+  height: 1px;
+  background: rgba(15, 23, 42, 0.1);
+}
+.dark .toolbar-divider {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Theme icon swap */
+.moon-icon {
+  display: none;
+}
+.dark .sun-icon {
+  display: none;
+}
+.dark .moon-icon {
+  display: block;
+  color: #fbbf24;
+}
+
+.readout-badge {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  z-index: var(--z-hud);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Shortcut key chips */
+kbd {
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(100, 116, 139, 0.35);
+  background: rgba(255, 255, 255, 0.6);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.4;
+}
+.dark kbd {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+/* Mobile & Tablet Responsive Layout (< 768px) */
+@media (max-width: 767px) {
+  #toolbar {
+    left: 50% !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: max(1.25rem, env(safe-area-inset-bottom, 1.25rem)) !important;
+    transform: translateX(-50%) !important;
+    flex-direction: row !important;
+    padding: 0.35rem 0.5rem !important;
+    gap: 0.35rem !important;
+    border-radius: 1.1rem !important;
+  }
+
+  .fab-btn {
+    width: 2.35rem !important;
+    height: 2.35rem !important;
+    border-radius: 0.75rem !important;
+  }
+
+  .fab-btn svg {
+    width: 1.1rem !important;
+    height: 1.1rem !important;
+  }
+
+  .mode-icon-badge {
+    font-size: 1.15rem !important;
+    border-radius: 0.75rem !important;
+  }
+
+  .toolbar-divider {
+    width: 1px !important;
+    height: 1.35rem !important;
+    margin: 0 0.2rem !important;
+  }
+
+  .readout-badge {
+    bottom: auto !important;
+    top: max(0.75rem, env(safe-area-inset-top, 0.75rem)) !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    padding: 0.4rem 0.75rem !important;
+  }
+}
