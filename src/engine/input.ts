@@ -81,6 +81,8 @@ export function attachInput(canvas: HTMLCanvasElement, camera: Camera, cb: Input
     }
   });
 
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
   const endPointer = (e: PointerEvent): void => {
     const pos = toLocal(e);
     pointers.delete(e.pointerId);
@@ -93,8 +95,10 @@ export function attachInput(canvas: HTMLCanvasElement, camera: Camera, cb: Input
   canvas.addEventListener('pointerup', endPointer);
   canvas.addEventListener('pointercancel', endPointer);
 
-  canvas.addEventListener('pointerleave', () => {
-    if (pointers.size === 0) cb.onHover(null);
+  canvas.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse' && pointers.size === 0) {
+      cb.onHover(null);
+    }
   });
 
   canvas.addEventListener(
